@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
 const LOCALE_LABELS: Record<string, string> = {
@@ -15,6 +15,7 @@ const LOCALE_LABELS: Record<string, string> = {
 export function LanguageSwitcher() {
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
 
   function handleChange(nextLocale: string) {
     if (nextLocale === locale) return;
@@ -25,8 +26,9 @@ export function LanguageSwitcher() {
     // Construct new URL with new locale
     const newUrl = `/${nextLocale}${pathWithoutLocale}`;
     
-    // Navigate to new URL
-    window.location.href = newUrl;
+    // Navigate using Next.js router (faster than window.location)
+    router.push(newUrl);
+    router.refresh();
   }
 
   return (
